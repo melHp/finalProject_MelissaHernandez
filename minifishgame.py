@@ -5,7 +5,7 @@ def main():
     # INITIALIZE
     pygame.init()
     pygame.display.set_caption("Mini Fish Game")
-    resolution = (640, 360)
+    resolution = (480, 270)
     screen = pygame.display.set_mode(resolution) # Returns a surface
 
     # GAME LOOP
