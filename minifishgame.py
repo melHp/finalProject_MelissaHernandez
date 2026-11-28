@@ -16,7 +16,14 @@ def main():
                 running = False
     
         # Graphics
-        screen.fill((36, 250, 176))
+        green = pygame.Color(31, 250, 173)
+        screen.fill(green)
+
+        pond_surface = pygame.Surface((resolution[0]//2, resolution[1]//2))
+        cyan = pygame.Color(123, 251, 255)
+        pond_surface.fill(cyan)
+        screen.blit(pond_surface, (0,0))
+
         pygame.display.flip()
 
     # SHUT DOWN
