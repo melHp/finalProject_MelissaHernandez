@@ -55,6 +55,7 @@ def is_valid_click(event, rect):
     if event.button == 1:
         if rect.collidepoint(event.pos):
             return True
+    return False
 
 
 if __name__ == "__main__":
