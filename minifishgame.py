@@ -27,11 +27,22 @@ def main():
                         print("pond clicked!") 
                         game_state = "WAITING" 
             elif game_state == "WAITING":
-                pass
+                if event.type == pygame.MOUSEBUTTONDOWN:
+                    if event.button == 1: 
+                        if pond_rect.collidepoint(event.pos):
+                            print("return to idle!")
+                            game_state == "IDLE"
             elif game_state == "BITING":
                 pass
             elif game_state == "CATCH":
                 pass
+
+        if game_state == "IDLE":
+            # return to no line casted
+            pass
+        elif game_state == "WAITING":
+            # function that randomizes waiting
+            pass
     
         # Graphics
         green = pygame.Color(31, 250, 173)
@@ -47,6 +58,8 @@ def main():
     # SHUT DOWN
     pygame.quit()
 
+def waiting():
+    pass 
 
 if __name__ == "__main__":
     main()
