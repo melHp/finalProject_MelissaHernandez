@@ -1,2 +1,10 @@
-# finalProject_MelissaHernandez
-Final project for Programming for Digital Arts by Melissa Hernandez
+# PROJECT TITLE
+Mini Fish Game (might change the name later)
+
+## Demo
+Demo Video: <URL>
+
+## GitHub Repository
+GitHub Repo: <URL>
+
+## Description
