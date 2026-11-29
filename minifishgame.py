@@ -21,28 +21,20 @@ def main():
             if event.type == pygame.QUIT:
                 running = False
 
-            if game_state == "IDLE" and event.type == pygame.MOUSEBUTTONDOWN:
-                if event.button == 1: # this means left click
-                    if pond_rect.collidepoint(event.pos):
+            if game_state == "IDLE":
+                if event.type == pygame.MOUSEBUTTONDOWN:
+                    if is_valid_click(event, pond_rect):
                         print("pond clicked!") 
-                        game_state = "WAITING" 
+                        game_state = "WAITING"
             elif game_state == "WAITING":
                 if event.type == pygame.MOUSEBUTTONDOWN:
-                    if event.button == 1: 
-                        if pond_rect.collidepoint(event.pos):
-                            print("return to idle!")
-                            game_state = "IDLE"
+                    if is_valid_click(event, pond_rect):
+                        print("return to idle!")
+                        game_state = "IDLE"
             elif game_state == "BITING":
                 pass
             elif game_state == "CATCH":
                 pass
-
-        if game_state == "IDLE":
-            # return to no line casted
-            pass
-        elif game_state == "WAITING":
-            # function that randomizes waiting
-            pass
     
         # Graphics
         green = pygame.Color(31, 250, 173)
@@ -58,8 +50,12 @@ def main():
     # SHUT DOWN
     pygame.quit()
 
-def waiting():
-    pass 
+
+def is_valid_click(event, rect):
+    if event.button == 1:
+        if rect.collidepoint(event.pos):
+            return True
+
 
 if __name__ == "__main__":
     main()
