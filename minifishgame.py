@@ -21,8 +21,8 @@ def main():
 
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 if event.button == 1: # this means left click
-                    
-                    pass
+                    if pond_rect.collidepoint(event.pos):
+                        print("pond clicked!") # debug code
     
         # Graphics
         green = pygame.Color(31, 250, 173)
