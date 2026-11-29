@@ -14,15 +14,24 @@ def main():
 
     # GAME LOOP
     running = True 
+    game_state = "IDLE"
+    
     while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
 
-            elif event.type == pygame.MOUSEBUTTONDOWN:
+            if game_state == "IDLE" and event.type == pygame.MOUSEBUTTONDOWN:
                 if event.button == 1: # this means left click
                     if pond_rect.collidepoint(event.pos):
-                        print("pond clicked!") # debug code
+                        print("pond clicked!") 
+                        game_state = "WAITING" 
+            elif game_state == "WAITING":
+                pass
+            elif game_state == "BITING":
+                pass
+            elif game_state == "CATCH":
+                pass
     
         # Graphics
         green = pygame.Color(31, 250, 173)
