@@ -7,8 +7,10 @@ def main():
     pygame.display.set_caption("Mini Fish Game")
 
     resolution = (480, 270)
+    
     screen = pygame.display.set_mode(resolution) # Returns a surface
-    pond_surface = pygame.Surface((resolution[0]//2, resolution[1]//2))
+    pond_surface = pygame.Surface((resolution[0]//1.7, resolution[1]//1.5))
+    pond_rect = pond_surface.get_rect(center=(resolution[0]//2, resolution[1]//2))
 
     # GAME LOOP
     running = True 
@@ -24,7 +26,7 @@ def main():
         cyan = pygame.Color(123, 251, 255)
         pond_surface.fill(cyan)
 
-        screen.blit(pond_surface, (0,0))
+        screen.blit(pond_surface, pond_rect) # i love you rect...
 
         pygame.display.flip()
 
