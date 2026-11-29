@@ -1,4 +1,5 @@
 import pygame
+import random
 
 
 def main():
@@ -20,21 +21,14 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
-
-            if game_state == "IDLE":
-                if event.type == pygame.MOUSEBUTTONDOWN:
-                    if is_valid_click(event, pond_rect):
-                        print("pond clicked!") 
-                        game_state = "WAITING"
-            elif game_state == "WAITING":
-                if event.type == pygame.MOUSEBUTTONDOWN:
-                    if is_valid_click(event, pond_rect):
-                        print("return to idle!")
-                        game_state = "IDLE"
-            elif game_state == "BITING":
-                pass
-            elif game_state == "CATCH":
-                pass
+            else:
+                game_state = update_state(game_state, event, pond_rect)
+        
+        # Mechanics
+        if game_state == "WAITING":
+            start_time = pygame.time.get_ticks()
+            wait_time = random.randrange(5000)
+            random_time = start_time + wait_time
     
         # Graphics
         green = pygame.Color(31, 250, 173)
@@ -49,6 +43,25 @@ def main():
 
     # SHUT DOWN
     pygame.quit()
+
+
+def update_state(game_state, event, rect):
+    if game_state == "IDLE":
+        if event.type == pygame.MOUSEBUTTONDOWN:
+                if is_valid_click(event, rect):
+                    print("pond clicked!") 
+                    game_state = "WAITING"
+    elif game_state == "WAITING":
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if is_valid_click(event, rect):
+                    print("return to idle!")
+                    game_state = "IDLE"
+    elif game_state == "BITING":
+            pass
+    elif game_state == "CATCH":
+            pass
+    
+    return game_state
 
 
 def is_valid_click(event, rect):
