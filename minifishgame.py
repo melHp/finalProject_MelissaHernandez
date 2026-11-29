@@ -31,7 +31,7 @@ def main():
                     if event.button == 1: 
                         if pond_rect.collidepoint(event.pos):
                             print("return to idle!")
-                            game_state == "IDLE"
+                            game_state = "IDLE"
             elif game_state == "BITING":
                 pass
             elif game_state == "CATCH":
