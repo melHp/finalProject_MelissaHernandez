@@ -62,6 +62,7 @@ def main():
         score_text = font.reader(f"Fish caught: {fishing_data["score"]}", True, (0,0,0))
 
         screen.blit(pond_surface, pond_rect) # i love you rect...
+        screen.blit(score_text, (20,20))
 
         pygame.display.flip()
 
