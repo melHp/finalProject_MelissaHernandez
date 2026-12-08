@@ -23,7 +23,8 @@ def main():
              "pond_rect": pond_rect,
              "start_time": None, 
              "wait_time": None,
-             "score": 0
+             "score": 0,
+             "bobber_pos": None
     }
     
     while running:
@@ -78,7 +79,8 @@ def handle_input(game_state, event, fishing_data):
     if game_state == "IDLE":
         if event.type == pygame.MOUSEBUTTONDOWN:
             if is_valid_click(event, fishing_data["pond_rect"]):
-                print("pond clicked!") 
+                print("pond clicked!")
+                fishing_data["bobber_pos"] = event.pos 
                 game_state = "WAITING"
 
                 fishing_data["start_time"] = pygame.time.get_ticks()
