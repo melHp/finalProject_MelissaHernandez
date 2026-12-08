@@ -31,9 +31,12 @@ def main():
         
         # Mechanics    
         if game_state == "WAITING":
-            if update_waiting(fishing_data):
+            if random_timer(fishing_data):
                 print("fish bit!")
                 game_state = "BITING"
+                
+                fishing_data["start_time"] = pygame.time.get_ticks()
+                fishing_data["wait_time"] = 2000
 
         # Graphics
         green = pygame.Color(31, 250, 173)
@@ -73,7 +76,7 @@ def update_state(game_state, event, fishing_data):
     return game_state
 
 
-def update_waiting(fishing_data):
+def random_timer(fishing_data):
     current_time = pygame.time.get_ticks()
     elapsed_time = current_time - fishing_data["start_time"]
     if elapsed_time >= fishing_data["wait_time"]:
