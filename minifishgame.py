@@ -16,6 +16,7 @@ def main():
     pond_rect = pond_surface.get_rect(center=(resolution[0]//2, resolution[1]//2))
     font = pygame.font.Font(None, 25)
     biting_font = pygame.font.Font(None, 60)
+    sounds = load_sounds()
 
     # GAME LOOP
     running = True 
