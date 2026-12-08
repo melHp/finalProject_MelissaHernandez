@@ -14,7 +14,7 @@ def main():
     pond_surface = pygame.Surface((resolution[0]//1.7, resolution[1]//1.5))
     pond_rect = pond_surface.get_rect(center=(resolution[0]//2, resolution[1]//2))
     font = pygame.font.Font(None, 25)
-    biting_font = pygame.font.Font(None, 40)
+    biting_font = pygame.font.Font(None, 60)
 
     # GAME LOOP
     running = True 
@@ -61,12 +61,12 @@ def main():
         pond_surface.fill(cyan)
 
         score_text = font.render(f"Fish caught: {fishing_data["score"]}", True, (14, 89, 63))
-        biting_text = font.render("!", True, (255,0,0))
+        biting_text = biting_font.render("!", True, (255, 65, 105))
 
         screen.blit(pond_surface, pond_rect) # i love you rect...
         screen.blit(score_text, (10,10))
         if game_state == "BITING":
-            screen.blit(biting_text, (resolution - resolution//3, resolution//2))
+            screen.blit(biting_text, (resolution[0] - 60, resolution[1]//2 - 25))
 
         pygame.display.flip()
 
