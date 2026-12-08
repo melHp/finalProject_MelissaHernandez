@@ -68,8 +68,12 @@ def update_state(game_state, event, fishing_data):
     return game_state
 
 
-def update_waiting(fishing_data):
+def update_waiting(game_state, fishing_data):
     current_time = pygame.time.get_ticks()
+    elapsed_time = current_time - fishing_data["start_time"]
+    if elapsed_time >= fishing_data["wait_time"]:
+         game_state = "BITING"
+    return game_state
 
 
 def is_valid_click(event, rect):
