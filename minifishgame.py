@@ -40,6 +40,7 @@ def main():
         if game_state == "WAITING":
             if random_timer(fishing_data):
                 print("fish bit!")
+                sounds["bite_sound"].play()
                 game_state = "BITING"
 
                 fishing_data["start_time"] = pygame.time.get_ticks()
@@ -47,6 +48,7 @@ def main():
         elif game_state == "BITING":
              if random_timer(fishing_data):
                 print("lost fish :( back to waiting!")
+                sounds["cancel_sound"].play()
                 game_state = "WAITING"
 
                 fishing_data["start_time"] = pygame.time.get_ticks()
@@ -54,6 +56,7 @@ def main():
         elif game_state == "CATCH":
             fishing_data["score"] += 1
             print(f"Fish caught: {fishing_data["score"]}")
+            sounds["catch_sound"].play()
             game_state = "IDLE"
 
         # GRAPHICS
