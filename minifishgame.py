@@ -40,7 +40,7 @@ def main():
                 fishing_data["wait_time"] = 2000
         elif game_state == "BITING":
              if random_timer(fishing_data):
-                print("lost fish :( back to waiting!)")
+                print("lost fish :( back to waiting!")
                 game_state = "WAITING"
 
                 fishing_data["start_time"] = pygame.time.get_ticks()
