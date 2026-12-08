@@ -123,12 +123,17 @@ def is_valid_click(event, rect):
             return True
     return False
 
+
 def load_sounds():
-    # just bc main is getting way too long 
-    splash_sound = pygame.mixer.Sound("Sound_effects/splash.wav")
-    bite_sound = pygame.mixer.Sound("Sounds_effects/bite.wav")
-    cancel_sound = pygame.mixer.Sound("Sounds_effects/cancel.wav")
-    catch_sound = pygame.mixer.Sound("Sounds_effects/catch.wav")
+    # just bc main is getting way too long
+    sounds = {
+        "splash_sound": pygame.mixer.Sound("Sound_effects/splash.wav"),
+        "bite_sound": pygame.mixer.Sound("Sounds_effects/bite.wav"),
+        "cancel_sound": pygame.mixer.Sound("Sounds_effects/cancel.wav"),
+        "catch_sound": pygame.mixer.Sound("Sounds_effects/catch.wav")
+    } 
+    # actually a dictionary is much better for this lol
+    return sounds
 
 
 if __name__ == "__main__":
