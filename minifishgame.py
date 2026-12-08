@@ -6,6 +6,7 @@ def main():
     # INITIALIZE
     pygame.init()
     pygame.font.init()
+    pygame.mixer.init()
     pygame.display.set_caption("Mini Fish Game")
 
     resolution = (480, 270)
@@ -121,6 +122,13 @@ def is_valid_click(event, rect):
         if rect.collidepoint(event.pos):
             return True
     return False
+
+def load_sounds():
+    # just bc main is getting way too long 
+    splash_sound = pygame.mixer.Sound("Sound_effects/splash.wav")
+    bite_sound = pygame.mixer.Sound("Sounds_effects/bite.wav")
+    cancel_sound = pygame.mixer.Sound("Sounds_effects/cancel.wav")
+    catch_sound = pygame.mixer.Sound("Sounds_effects/catch.wav")
 
 
 if __name__ == "__main__":
