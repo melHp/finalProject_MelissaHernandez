@@ -28,7 +28,7 @@ def main():
             if event.type == pygame.QUIT:
                 running = False
             else:
-                game_state = update_state(game_state, event, fishing_data)
+                game_state = handle_input(game_state, event, fishing_data)
         
         # Mechanics    
         if game_state == "WAITING":
@@ -65,7 +65,7 @@ def main():
     pygame.quit()
 
 
-def update_state(game_state, event, fishing_data):
+def handle_input(game_state, event, fishing_data):
     if game_state == "IDLE":
         if event.type == pygame.MOUSEBUTTONDOWN:
             if is_valid_click(event, fishing_data["pond_rect"]):
