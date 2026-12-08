@@ -54,18 +54,27 @@ def main():
             print(f"Fish caught: {fishing_data["score"]}")
             game_state = "IDLE"
 
-        # Graphics
+        # GRAPHICS
+        # Colors
         green = pygame.Color(31, 250, 173)
-        screen.fill(green)
-
+        dark_green = pygame.Color(14, 89, 63)
         cyan = pygame.Color(123, 251, 255)
+        red = pygame.Color(255, 65, 105)
+
+        # Basic scene
+        screen.fill(green)
         pond_surface.fill(cyan)
 
-        score_text = font.render(f"Fish caught: {fishing_data["score"]}", True, (14, 89, 63))
-        biting_text = biting_font.render("!", True, (255, 65, 105))
+        # Text
+        score_text = font.render(f"Fish caught: {fishing_data["score"]}", True, dark_green)
+        biting_text = biting_font.render("!", True, red)
 
+        # Inserting graphics in screen
         screen.blit(pond_surface, pond_rect) # i love you rect...
         screen.blit(score_text, (10,10))
+    
+        if game_state == "WAITING" or game_state == "BITING":
+            pygame.draw.circle(screen, red, fishing_data["bobber_pos"], 7)
         if game_state == "BITING":
             screen.blit(biting_text, (resolution[0] - 60, resolution[1]//2 - 25))
 
