@@ -34,9 +34,17 @@ def main():
             if random_timer(fishing_data):
                 print("fish bit!")
                 game_state = "BITING"
-                
+
                 fishing_data["start_time"] = pygame.time.get_ticks()
                 fishing_data["wait_time"] = 2000
+        elif game_state == "BITING":
+             if random_timer(fishing_data):
+                print("lost fish :( back to waiting!)")
+                game_state = "WAITING"
+
+                fishing_data["start_time"] = pygame.time.get_ticks()
+                fishing_data["wait_time"] = random.randint(1000, 7000)
+
 
         # Graphics
         green = pygame.Color(31, 250, 173)
@@ -56,19 +64,22 @@ def main():
 def update_state(game_state, event, fishing_data):
     if game_state == "IDLE":
         if event.type == pygame.MOUSEBUTTONDOWN:
-                if is_valid_click(event, fishing_data["pond_rect"]):
-                    print("pond clicked!") 
-                    game_state = "WAITING"
+            if is_valid_click(event, fishing_data["pond_rect"]):
+                print("pond clicked!") 
+                game_state = "WAITING"
 
-                    fishing_data["start_time"] = pygame.time.get_ticks()
-                    fishing_data["wait_time"] = random.randint(1000, 7000)
+                fishing_data["start_time"] = pygame.time.get_ticks()
+                fishing_data["wait_time"] = random.randint(1000, 7000)
     elif game_state == "WAITING":
-            if event.type == pygame.MOUSEBUTTONDOWN:
-                if is_valid_click(event, fishing_data["pond_rect"]):
-                    print("return to idle!")
-                    game_state = "IDLE"
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            if is_valid_click(event, fishing_data["pond_rect"]):
+                print("return to idle!")
+                game_state = "IDLE"
     elif game_state == "BITING":
-            pass
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            if is_valid_click(event, fishing_data["pond_rect"]):
+                print("fish caugth :D!")
+                game_state = "CATCH"
     elif game_state == "CATCH":
             print("fish caught!")
             game_state = "IDLE"
