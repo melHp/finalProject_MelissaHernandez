@@ -80,10 +80,7 @@ def update_state(game_state, event, fishing_data):
             if is_valid_click(event, fishing_data["pond_rect"]):
                 print("fish caugth :D!")
                 game_state = "CATCH"
-    elif game_state == "CATCH":
-            print("fish caught!")
-            game_state = "IDLE"
-    
+
     return game_state
 
 
