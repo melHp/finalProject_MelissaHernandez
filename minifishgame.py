@@ -16,18 +16,23 @@ def main():
     # GAME LOOP
     running = True 
     game_state = "IDLE"
+    fishing_data = {
+             "pond_rect": pond_rect,
+             "start_time": None, 
+             "wait_time": None
+    }
     
     while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
             else:
-                game_state = update_state(game_state, event, pond_rect)
+                game_state = update_state(game_state, event, fishing_data)
         
         # Mechanics
         if game_state == "WAITING":
             start_time = pygame.time.get_ticks()
-            wait_time = random.randrange(7000)
+            wait_time = random.randrange(7001)
             random_timer = start_time + wait_time
             if pygame.time.get_ticks() == random_timer:
                  game_state = "BITING"
@@ -47,15 +52,15 @@ def main():
     pygame.quit()
 
 
-def update_state(game_state, event, rect):
+def update_state(game_state, event, fishing_data):
     if game_state == "IDLE":
         if event.type == pygame.MOUSEBUTTONDOWN:
-                if is_valid_click(event, rect):
+                if is_valid_click(event, fishing_data["pond_rect"]):
                     print("pond clicked!") 
                     game_state = "WAITING"
     elif game_state == "WAITING":
             if event.type == pygame.MOUSEBUTTONDOWN:
-                if is_valid_click(event, rect):
+                if is_valid_click(event, fishing_data["pond_rect"]):
                     print("return to idle!")
                     game_state = "IDLE"
     elif game_state == "BITING":
