@@ -29,13 +29,7 @@ def main():
             else:
                 game_state = update_state(game_state, event, fishing_data)
         
-        # Mechanics
-        if game_state == "WAITING":
-            start_time = pygame.time.get_ticks()
-            wait_time = random.randrange(7001)
-            random_timer = start_time + wait_time
-            if pygame.time.get_ticks() == random_timer:
-                 game_state = "BITING"
+        # Mechanics    
     
         # Graphics
         green = pygame.Color(31, 250, 173)
@@ -58,6 +52,9 @@ def update_state(game_state, event, fishing_data):
                 if is_valid_click(event, fishing_data["pond_rect"]):
                     print("pond clicked!") 
                     game_state = "WAITING"
+
+                    fishing_data["start_time"] = pygame.time.get_ticks()
+                    fishing_data["wait_time"] = random.randint(1000, 7000)
     elif game_state == "WAITING":
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if is_valid_click(event, fishing_data["pond_rect"]):
@@ -69,6 +66,10 @@ def update_state(game_state, event, fishing_data):
             pass
     
     return game_state
+
+
+def update_waiting(fishing_data):
+    current_time = pygame.time.get_ticks()
 
 
 def is_valid_click(event, rect):
