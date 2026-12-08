@@ -20,7 +20,7 @@ def main():
     rod_tip = (105, 110)
 
     font = pygame.font.Font(None, 25)
-    biting_font = pygame.font.Font(None, 80)
+    biting_font = pygame.font.Font(None, 40)
     sounds = load_sounds()
 
     # GAME LOOP
@@ -89,7 +89,7 @@ def main():
             pygame.draw.circle(screen, red, fishing_data["bobber_pos"], 7)
             pygame.draw.line(screen, white, rod_tip, fishing_data["bobber_pos"], 2)
         if game_state == "BITING":
-            screen.blit(biting_text, (resolution[0] - 50, resolution[1]//2 - 25))
+            screen.blit(biting_text, (63, 70))
 
         pygame.display.flip()
 
