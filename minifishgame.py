@@ -19,7 +19,8 @@ def main():
     player_sprite = pygame.transform.scale(player_sprite, (100,100))
     rod_tip = (105, 110)
 
-    font = pygame.font.Font(None, 25)
+    font = pygame.font.SysFont("Segoe UI Emoji", 25)
+    small_font = pygame.font.SysFont("Arial", 15)
     biting_font = pygame.font.Font(None, 40)
     sounds = load_sounds()
 
@@ -77,14 +78,16 @@ def main():
         pond_surface.fill(cyan)
 
         # Text
-        score_text = font.render(f"Fish caught: {fishing_data["score"]}", True, dark_green)
+        score_text = font.render(f"🐟x {fishing_data['score']}", True, dark_green)
+        tutorial_text = small_font.render("Click anywhere in the pond to cast :D!", True, dark_green)
         biting_text = biting_font.render("!", True, red)
 
         # Inserting graphics in screen
         screen.blit(pond_surface, pond_rect) # i love you rect...
         screen.blit(score_text, (10,10))
         screen.blit(player_sprite, (20, 85))
-    
+        screen.blit(tutorial_text, (185, 230))
+
         if game_state == "WAITING" or game_state == "BITING":
             pygame.draw.circle(screen, red, fishing_data["bobber_pos"], 7)
             pygame.draw.line(screen, white, rod_tip, fishing_data["bobber_pos"], 2)
