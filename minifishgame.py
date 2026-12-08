@@ -34,7 +34,7 @@ def main():
             if event.type == pygame.QUIT:
                 running = False
             else:
-                game_state = handle_input(game_state, event, fishing_data)
+                game_state = handle_input(game_state, event, fishing_data, sounds)
         
         # Mechanics    
         if game_state == "WAITING":
@@ -47,9 +47,9 @@ def main():
                 fishing_data["wait_time"] = 2000
         elif game_state == "BITING":
              if random_timer(fishing_data):
-                print("lost fish :( back to waiting!")
+                print("lost fish :( back to idle!")
                 sounds["cancel_sound"].play()
-                game_state = "WAITING"
+                game_state = "IDLE"
 
                 fishing_data["start_time"] = pygame.time.get_ticks()
                 fishing_data["wait_time"] = random.randint(1000, 7000)
@@ -89,12 +89,13 @@ def main():
     pygame.quit()
 
 
-def handle_input(game_state, event, fishing_data):
+def handle_input(game_state, event, fishing_data, sounds):
     if game_state == "IDLE":
         if event.type == pygame.MOUSEBUTTONDOWN:
             if is_valid_click(event, fishing_data["pond_rect"]):
                 print("pond clicked!")
                 fishing_data["bobber_pos"] = event.pos 
+                sounds["splash_sound"].play()
                 game_state = "WAITING"
 
                 fishing_data["start_time"] = pygame.time.get_ticks()
@@ -103,6 +104,7 @@ def handle_input(game_state, event, fishing_data):
         if event.type == pygame.MOUSEBUTTONDOWN:
             if is_valid_click(event, fishing_data["pond_rect"]):
                 print("return to idle!")
+                sounds["cancel_sound"].play()
                 game_state = "IDLE"
     elif game_state == "BITING":
         if event.type == pygame.MOUSEBUTTONDOWN:
@@ -134,7 +136,7 @@ def load_sounds():
         "splash_sound": pygame.mixer.Sound("Sound_effects/splash.wav"),
         "bite_sound": pygame.mixer.Sound("Sound_effects/bite.wav"),
         "cancel_sound": pygame.mixer.Sound("Sound_effects/cancel.wav"),
-        "catch_sound": pygame.mixer.Sound("Sound_effects/catch.wav")
+        "catch_sound": pygame.mixer.Sound("Sound_effects/catch.wav"),
     } 
     # actually a dictionary is much better for this lol
     return sounds
