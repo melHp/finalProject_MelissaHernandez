@@ -14,8 +14,10 @@ def main():
     screen = pygame.display.set_mode(resolution) # Returns a surface
     pond_surface = pygame.Surface((resolution[0]//1.7, resolution[1]//1.5))
     pond_rect = pond_surface.get_rect(center=(resolution[0]//2, resolution[1]//2))
+    player_sprite = pygame.image.load("Visuals/fisherplayer.png").convert_alpha()
+    player_sprite = pygame.transform.scale(player_sprite, (100,100))
     font = pygame.font.Font(None, 25)
-    biting_font = pygame.font.Font(None, 60)
+    biting_font = pygame.font.Font(None, 80)
     sounds = load_sounds()
 
     # GAME LOOP
@@ -77,6 +79,7 @@ def main():
         # Inserting graphics in screen
         screen.blit(pond_surface, pond_rect) # i love you rect...
         screen.blit(score_text, (10,10))
+        screen.blit(player_sprite, (20, 85))
     
         if game_state == "WAITING" or game_state == "BITING":
             pygame.draw.circle(screen, red, fishing_data["bobber_pos"], 7)
