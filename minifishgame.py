@@ -60,20 +60,23 @@ def update_state(game_state, event, fishing_data):
                 if is_valid_click(event, fishing_data["pond_rect"]):
                     print("return to idle!")
                     game_state = "IDLE"
+            elif update_waiting(fishing_data):
+                print("fish bit!")
+                game_state = "BITING"
     elif game_state == "BITING":
-            print("fish bit!")
+            pass
     elif game_state == "CATCH":
             pass
     
     return game_state
 
 
-def update_waiting(game_state, fishing_data):
+def update_waiting(fishing_data):
     current_time = pygame.time.get_ticks()
     elapsed_time = current_time - fishing_data["start_time"]
     if elapsed_time >= fishing_data["wait_time"]:
-         game_state = "BITING"
-    return game_state
+         return True 
+    return False
 
 
 def is_valid_click(event, rect):
