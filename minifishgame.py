@@ -67,7 +67,8 @@ def update_state(game_state, event, fishing_data):
     elif game_state == "BITING":
             pass
     elif game_state == "CATCH":
-            pass
+            print("fish caught!")
+            game_state = "IDLE"
     
     return game_state
 
