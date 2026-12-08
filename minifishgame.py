@@ -19,7 +19,8 @@ def main():
     fishing_data = {
              "pond_rect": pond_rect,
              "start_time": None, 
-             "wait_time": None
+             "wait_time": None,
+             "score": 0
     }
     
     while running:
@@ -44,7 +45,10 @@ def main():
 
                 fishing_data["start_time"] = pygame.time.get_ticks()
                 fishing_data["wait_time"] = random.randint(1000, 7000)
-
+        elif game_state == "CATCH":
+            fishing_data["score"] += 1
+            print(f"Fish caught: {fishing_data["score"]}")
+            game_state = "IDLE"
 
         # Graphics
         green = pygame.Color(31, 250, 173)
