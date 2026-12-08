@@ -30,7 +30,11 @@ def main():
                 game_state = update_state(game_state, event, fishing_data)
         
         # Mechanics    
-    
+        if game_state == "WAITING":
+            if update_waiting(fishing_data):
+                print("fish bit!")
+                game_state = "BITING"
+
         # Graphics
         green = pygame.Color(31, 250, 173)
         screen.fill(green)
@@ -60,9 +64,6 @@ def update_state(game_state, event, fishing_data):
                 if is_valid_click(event, fishing_data["pond_rect"]):
                     print("return to idle!")
                     game_state = "IDLE"
-            elif update_waiting(fishing_data):
-                print("fish bit!")
-                game_state = "BITING"
     elif game_state == "BITING":
             pass
     elif game_state == "CATCH":
