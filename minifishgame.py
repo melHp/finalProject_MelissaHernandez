@@ -59,7 +59,7 @@ def main():
         cyan = pygame.Color(123, 251, 255)
         pond_surface.fill(cyan)
 
-        score_text = font.reader(f"Fish caught: {fishing_data["score"]}", True, (0,0,0))
+        score_text = font.render(f"Fish caught: {fishing_data["score"]}", True, (0,0,0))
 
         screen.blit(pond_surface, pond_rect) # i love you rect...
         screen.blit(score_text, (20,20))
