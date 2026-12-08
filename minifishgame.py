@@ -27,8 +27,10 @@ def main():
         # Mechanics
         if game_state == "WAITING":
             start_time = pygame.time.get_ticks()
-            wait_time = random.randrange(5000)
-            random_time = start_time + wait_time
+            wait_time = random.randrange(7000)
+            random_timer = start_time + wait_time
+            if pygame.time.get_ticks() == random_timer:
+                 game_state = "BITING"
     
         # Graphics
         green = pygame.Color(31, 250, 173)
@@ -57,7 +59,7 @@ def update_state(game_state, event, rect):
                     print("return to idle!")
                     game_state = "IDLE"
     elif game_state == "BITING":
-            pass
+            print("fish bit!")
     elif game_state == "CATCH":
             pass
     
